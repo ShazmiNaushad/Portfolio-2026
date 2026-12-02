@@ -163,6 +163,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transform: translateY(-1px);
 }
 
+/* Arrows are drawn shapes, not text characters, so every phone and browser
+   shows the same icon instead of swapping in its own emoji version. */
+.ico {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.12em;
+  flex: none;
+}
+
+.pill .round .ico { width: 0.95rem; height: 0.95rem; vertical-align: 0; }
+.btn-primary .ico { width: 1rem; height: 1rem; vertical-align: 0; }
+.arrow .ico { vertical-align: 0; }
+
 /* ---------- hero ---------- */
 
 .hero {
@@ -826,7 +840,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .cat-foot {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   font-size: 0.66rem;
@@ -838,7 +852,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 1;
 }
 
-.cat-arrow { color: var(--violet); font-size: 1rem; }
+.cat-arrow {
+  color: var(--violet);
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cat-arrow .ico { width: 1.1rem; height: 1.1rem; vertical-align: 0; }
 
 /* ---------- event tiles ---------- */
 
@@ -1339,6 +1360,8 @@ body.is-leaving {
   transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), background 0.3s ease;
   backdrop-filter: blur(8px);
 }
+
+.rail-view .ico { width: 0.95rem; height: 0.95rem; vertical-align: 0; }
 
 .rail-card:hover .rail-view,
 .rail-card:focus-visible .rail-view {
