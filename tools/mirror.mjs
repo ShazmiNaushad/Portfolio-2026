@@ -56,6 +56,7 @@ function rewrite(html) {
 }
 
 const workImages = new Set();
+const localAssets = new Set();
 const eventSlugs = new Set();
 const pages = new Map();
 
@@ -67,6 +68,10 @@ async function mirrorPage(sitePath) {
   }
   for (const match of html.matchAll(/href="\/event\/([a-z0-9][a-z0-9-]*)"/g)) {
     eventSlugs.add(match[1]);
+  }
+  // Images the pages reference by plain relative path (for example the about portrait).
+  for (const match of html.matchAll(/(?:src|href)="((?!https?:|\/\/|data:|#|\/)[^"]+\.(?:webp|png|jpe?g|svg|gif|avif))"/gi)) {
+    localAssets.add(match[1]);
   }
   return rewrite(html);
 }
@@ -89,6 +94,13 @@ for (const slug of eventSlugs) {
 for (const asset of ['styles.css', 'script.js']) {
   const text = await fetchText(`${SITE}/${asset}?mirror=${Date.now()}`);
   await writeFile(path.join(root, asset), text);
+  mirrored.push(asset);
+}
+
+for (const asset of localAssets) {
+  const buffer = await fetchBinary(`${SITE}/${asset}`);
+  await mkdir(path.dirname(path.join(root, asset)), { recursive: true });
+  await writeFile(path.join(root, asset), buffer);
   mirrored.push(asset);
 }
 
