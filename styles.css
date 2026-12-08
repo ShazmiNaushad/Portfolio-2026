@@ -254,15 +254,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   filter: drop-shadow(0 14px 46px rgba(124, 58, 237, 0.45));
 }
 
-/* ---------- typewriter name ---------- */
+/* ---------- hero name (static, white-to-lilac fade) ---------- */
 
 .type-line {
   position: relative;
   display: block;
-}
-
-.type-ghost {
-  visibility: hidden;
 }
 
 .type-live {
@@ -283,33 +279,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
     background-clip: text;
     color: transparent;
   }
-}
-
-.type-live::after {
-  content: "";
-  display: inline-block;
-  width: 0.055em;
-  height: 0.74em;
-  margin-left: 0.05em;
-  vertical-align: -0.02em;
-  background: linear-gradient(180deg, #ffffff, #c4a4ff);
-  box-shadow: 0 0 22px rgba(168, 85, 247, 0.9);
-  opacity: 0;
-}
-
-.type-line.is-typing .type-live::after,
-.type-line.is-last .type-live::after {
-  opacity: 1;
-  animation: caret-blink 1.05s steps(1, end) infinite;
-}
-
-@keyframes caret-blink {
-  0%, 50% { opacity: 1; }
-  50.01%, 100% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .type-live::after { display: none; }
 }
 
 .stats {
