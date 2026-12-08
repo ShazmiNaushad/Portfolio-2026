@@ -1560,11 +1560,9 @@ body.is-leaving {
   stroke-width: 4;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  transition: stroke-dashoffset 3.4s cubic-bezier(0.42, 0.02, 0.35, 1) 0.15s;
 }
 
 .process-snake.is-in .snake-glow { opacity: 1; }
-.process-snake.is-in .snake-line { stroke-dashoffset: 0; }
 
 .snake-steps {
   position: absolute;

@@ -30,6 +30,68 @@
     Array.prototype.forEach.call(items, function (el) { io.observe(el); });
   }
 
+  /* ---------- process path: draw once, never rewind ---------- */
+
+  var snake = document.querySelector('.process-snake');
+  var snakeLine = snake ? snake.querySelector('.snake-line') : null;
+
+  if (snake && snakeLine) {
+    var drawn = false;
+
+    var drawSnake = function () {
+      if (drawn) return;
+      drawn = true;
+
+      snake.classList.add('is-in');
+
+      if (reduce || !window.requestAnimationFrame) {
+        snakeLine.style.strokeDashoffset = '0';
+        return;
+      }
+
+      var duration = 3200;
+      var delay = 420;
+      var startedAt = null;
+
+      var ease = function (t) {
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      };
+
+      snakeLine.style.strokeDasharray = '100';
+      snakeLine.style.strokeDashoffset = '100';
+
+      var frame = function (now) {
+        if (startedAt === null) startedAt = now;
+        var elapsed = now - startedAt - delay;
+        var t = elapsed <= 0 ? 0 : Math.min(1, elapsed / duration);
+
+        snakeLine.style.strokeDashoffset = (100 * (1 - ease(t))).toFixed(3);
+
+        if (t < 1) {
+          window.requestAnimationFrame(frame);
+        } else {
+          snakeLine.style.strokeDashoffset = '0';
+        }
+      };
+
+      window.requestAnimationFrame(frame);
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      drawSnake();
+    } else {
+      var snakeIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          snakeIo.unobserve(entry.target);
+          drawSnake();
+        });
+      }, { threshold: 0.15 });
+
+      snakeIo.observe(snake);
+    }
+  }
+
   /* ---------- tilt on category tiles ---------- */
 
   if (!reduce) {
