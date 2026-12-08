@@ -122,6 +122,54 @@
     });
   }
 
+  /* ---------- typewriter name ---------- */
+
+  var typeLines = Array.prototype.slice.call(document.querySelectorAll('[data-type]'));
+
+  if (typeLines.length && !reduce && 'IntersectionObserver' in window) {
+    var runTypewriter = function () {
+      typeLines.forEach(function (line) {
+        var live = line.querySelector('.type-live');
+        if (live) live.textContent = '';
+      });
+
+      var index = 0;
+
+      var typeLine = function () {
+        if (index >= typeLines.length) return;
+
+        var line = typeLines[index];
+        var live = line.querySelector('.type-live');
+        var full = line.getAttribute('data-type') || '';
+        var i = 0;
+
+        if (!live) { index += 1; return; }
+
+        line.classList.add('is-typing');
+        if (index === typeLines.length - 1) line.classList.add('is-last');
+
+        var tick = function () {
+          if (i < full.length) {
+            live.textContent = full.slice(0, i + 1);
+            i += 1;
+            window.setTimeout(tick, 92 + Math.random() * 46);
+          } else {
+            line.classList.remove('is-typing');
+            index += 1;
+            window.setTimeout(typeLine, 180);
+          }
+        };
+
+        window.setTimeout(tick, 90);
+      };
+
+      window.setTimeout(typeLine, 340);
+    };
+
+    if (document.readyState === 'complete') runTypewriter();
+    else window.addEventListener('load', runTypewriter);
+  }
+
   /* ---------- footer year ---------- */
 
   document.querySelectorAll('[data-year]').forEach(function (el) {
