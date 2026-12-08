@@ -1728,6 +1728,12 @@ body.is-leaving {
   .snake-num { margin-bottom: 0.2rem; }
   .snake-label h3 { font-size: 1.12rem; }
   .snake-label p { font-size: 0.9rem; }
+
+  /* undo the desktop point-anchoring transforms inside the stacked list */
+  .process-snake.is-in .snake-ico { transform: none; }
+  .process-snake.is-in .snake-label,
+  .process-snake.is-in .snake-step.is-left .snake-label,
+  .process-snake.is-in .snake-step.is-right .snake-label { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
