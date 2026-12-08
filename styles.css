@@ -250,8 +250,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: clamp(3rem, 11.5vw, 9rem);
   text-align: center;
   color: #ffffff;
-  text-shadow: 0 0 46px rgba(168, 85, 247, 0.5);
-  filter: drop-shadow(0 14px 46px rgba(124, 58, 237, 0.45));
 }
 
 /* ---------- hero name (static, white-to-lilac fade) ---------- */
