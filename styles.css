@@ -1090,10 +1090,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  transition: transform 0.9s cubic-bezier(0.16, 0.7, 0.2, 1);
 }
-
-.work-item:hover img { transform: scale(1.03); }
 
 .work-item figcaption {
   display: flex;
@@ -1235,19 +1232,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transform: none;
 }
 
-/* masked reveal on the image frames only — never on the observed element */
-.js [data-reveal] .work-frame,
-.js [data-reveal] .rail-media {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1.2s var(--ease);
-  transition-delay: var(--d, 0ms);
-}
-
-.js [data-reveal].is-in .work-frame,
-.js [data-reveal].is-in .rail-media { clip-path: inset(0 0 0 0); }
-
-.js .card,
-.js .work-item { will-change: transform; }
+.js .card { will-change: transform; }
 
 body {
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -1497,28 +1482,7 @@ body.is-leaving {
   .rail { --rail-card: 78vw; }
 }
 
-/* ---------- work cards: pop out like a file lifted off the desk ---------- */
-
-.gallery { perspective: 1400px; }
-
-.work-frame {
-  transform-origin: 50% 92%;
-  transition:
-    clip-path 1.2s var(--ease) var(--d, 0ms),
-    transform 0.55s var(--ease),
-    box-shadow 0.55s ease,
-    border-color 0.55s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .work-item:hover .work-frame {
-    transform: translate3d(0, -12px, 0) scale(1.022);
-    border-color: rgba(216, 180, 254, 0.45);
-    box-shadow: 0 40px 90px rgba(88, 28, 135, 0.55), 0 0 0 1px rgba(216, 180, 254, 0.26);
-  }
-
-  .work-item:hover img { transform: scale(1.05); }
-}
+/* ---------- work cards: plain, no lift on hover ---------- */
 
 .work-item:focus-within .work-frame {
   border-color: rgba(216, 180, 254, 0.45);
