@@ -248,11 +248,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .h1-name {
   font-size: clamp(3rem, 11.5vw, 9rem);
-  background: linear-gradient(180deg, #ffffff 40%, #ddc8ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 14px 46px rgba(124, 58, 237, 0.55));
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 0 46px rgba(168, 85, 247, 0.5);
+  filter: drop-shadow(0 14px 46px rgba(124, 58, 237, 0.45));
 }
 
 /* ---------- typewriter name ---------- */
@@ -267,10 +266,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .type-live {
-  position: absolute;
-  inset: 0;
+  display: block;
+  position: relative;
   white-space: pre;
   text-align: center;
+  color: inherit;
 }
 
 .type-live::after {
@@ -1948,10 +1948,8 @@ body.is-leaving {
   line-height: 0.88;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  background: linear-gradient(180deg, #ffffff 45%, #e3d4ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #ffffff;
+  text-shadow: 0 0 36px rgba(168, 85, 247, 0.38);
 }
 
 .about-name span { display: block; }
