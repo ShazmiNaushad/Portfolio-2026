@@ -2027,7 +2027,13 @@ body.is-leaving {
   .about-photo { max-width: none; }
   .about-name { font-size: clamp(1.5rem, 7.4vw, 2.4rem); }
   .about-role { margin: 0.4rem 0 0.85rem; font-size: 0.56rem; letter-spacing: 0.14em; }
-  .about-body p { max-width: none; margin-bottom: 0.7rem; font-size: 0.78rem; line-height: 1.55; }
+  .about-body p {
+    max-width: none;
+    margin-bottom: 0.55rem;
+    font-size: clamp(0.68rem, 1.9vw, 0.76rem);
+    line-height: 1.45;
+    letter-spacing: 0.002em;
+  }
   .about-body .col-title { margin-bottom: 0.55rem; font-size: 0.58rem; }
   .about-body .list li { font-size: 0.72rem; }
 }
