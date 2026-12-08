@@ -266,11 +266,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .type-live {
-  display: block;
+  display: inline-block;
   position: relative;
   white-space: pre;
   text-align: center;
-  color: inherit;
+  color: #ffffff;
+}
+
+/* White-to-lilac fade. Painted on the element that holds nothing but the text
+   itself, so no browser has to clip a gradient across nested layers. Browsers
+   without text clipping simply keep the solid white above. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .type-live {
+    background-image: linear-gradient(180deg, #ffffff 38%, #ddc8ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .type-live::after {
@@ -1951,6 +1963,15 @@ body.is-leaving {
 }
 
 .about-name span { display: block; }
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .about-name span {
+    background-image: linear-gradient(180deg, #ffffff 40%, #e3d4ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
 
 .about-role {
   margin: 0.55rem 0 1.25rem;
