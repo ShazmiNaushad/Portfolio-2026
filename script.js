@@ -238,6 +238,33 @@
     });
   }
 
+  /* ---------- intro: play once per session, then lift away ---------- */
+
+  var intro = document.getElementById('intro');
+
+  if (intro) {
+    var introDone = false;
+    var finishIntro = function () {
+      if (introDone) return;
+      introDone = true;
+      if (intro) { intro.remove(); intro = null; }
+      document.documentElement.classList.add('intro-seen');
+      document.body.classList.remove('intro-lock');
+      try { sessionStorage.setItem('shazmiIntroSeen', '1'); } catch (e) {}
+    };
+
+    if (reduce || document.documentElement.classList.contains('intro-seen')) {
+      intro.remove();
+      intro = null;
+    } else {
+      document.body.classList.add('intro-lock');
+      intro.addEventListener('animationend', function (e) {
+        if (e.animationName === 'intro-wipe') finishIntro();
+      });
+      window.setTimeout(finishIntro, 7300);
+    }
+  }
+
   /* ---------- footer year ---------- */
 
   document.querySelectorAll('[data-year]').forEach(function (el) {

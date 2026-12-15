@@ -27,10 +27,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=58f2da2c" />
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css?v=a465a282" />
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('shazmiIntroSeen'))document.documentElement.classList.add('intro-seen');}catch(e){}</script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <img class="intro-art" src="intro.svg" alt="" width="1440" height="900" decoding="async" />
+</div>
+
 <div class="page-shell" id="page-shell">
 
 <a class="skip" href="#work">Skip to work</a>
@@ -374,6 +378,6 @@
 
 </div>
 
-<script src="script.js?v=af8edbaf"></script>
+<script src="script.js?v=410ac975"></script>
 </body>
 </html>

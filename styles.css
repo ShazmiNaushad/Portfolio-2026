@@ -2070,3 +2070,44 @@ body.is-leaving {
   .cat:hover .cat-ico,
   .cat:focus-visible .cat-ico { transform: none; }
 }
+
+/* ---------- intro: Picturaction animated SVG, plays once per session ---------- */
+
+.intro { display: none; }
+
+html.js:not(.intro-seen) .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #07080b;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 180px);
+  mask-image: linear-gradient(to top, transparent 0, #000 180px);
+  -webkit-mask-size: 100% calc(100% + 180px);
+  mask-size: 100% calc(100% + 180px);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: intro-wipe 1.3s cubic-bezier(0.4, 0, 0.2, 1) 5.4s both;
+}
+
+.intro-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: invert(1);
+}
+
+body.intro-lock { overflow: hidden; }
+
+@keyframes intro-wipe {
+  0% { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  100% { -webkit-mask-position: 0 calc(-100vh - 180px); mask-position: 0 calc(-100vh - 180px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none !important; }
+}
