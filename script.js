@@ -92,6 +92,60 @@
     }
   }
 
+  /* ---------- numbers: count up once, stop on the real value ---------- */
+
+  var counter = document.querySelector('.num-hero-figure strong');
+
+  if (counter) {
+    var target = parseInt(counter.textContent, 10) || 100;
+    var counted = false;
+
+    var countUp = function () {
+      if (counted) return;
+      counted = true;
+
+      if (reduce || !window.requestAnimationFrame) {
+        counter.textContent = String(target);
+        return;
+      }
+
+      var duration = 1400;
+      var startedAt = null;
+
+      var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+
+      var frame = function (now) {
+        if (startedAt === null) startedAt = now;
+        var t = Math.min(1, (now - startedAt) / duration);
+        counter.textContent = String(Math.round(1 + (target - 1) * ease(t)));
+
+        if (t < 1) {
+          window.requestAnimationFrame(frame);
+        } else {
+          counter.textContent = String(target);
+        }
+      };
+
+      window.requestAnimationFrame(frame);
+    };
+
+    if (!reduce) counter.textContent = '1';
+
+    if (!('IntersectionObserver' in window)) {
+      countUp();
+    } else {
+      var numIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          numIo.unobserve(entry.target);
+          countUp();
+        });
+      }, { threshold: 0.35 });
+
+      numIo.observe(counter.closest('.numbers-board') || counter);
+    }
+  }
+
   /* ---------- tilt on category tiles ---------- */
 
   if (!reduce) {

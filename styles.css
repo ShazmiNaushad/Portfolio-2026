@@ -11,7 +11,7 @@
   --line: rgba(196, 156, 255, 0.22);
   --line-soft: rgba(196, 156, 255, 0.12);
   --font: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --pad: clamp(1.25rem, 5vw, 4rem);
 }
 
@@ -28,7 +28,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  font-size: clamp(0.95rem, 0.3vw + 0.88rem, 1.02rem);
+  font-size: clamp(1rem, 0.3vw + 0.93rem, 1.07rem);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -342,7 +342,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero-copy {
   margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 0;
   max-width: 46ch;
-  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  font-size: clamp(1.03rem, 1.35vw, 1.15rem);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.86);
   text-wrap: pretty;
@@ -404,7 +404,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0;
   max-width: 46ch;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   text-wrap: balance;
 }
 
@@ -502,7 +502,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card-meta p {
   margin: 0;
   grid-column: 1 / 2;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   color: var(--muted);
   letter-spacing: 0.02em;
 }
@@ -576,7 +576,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .service p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   max-width: 46ch;
 }
 
@@ -601,7 +601,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0 0 1rem;
   color: rgba(255, 255, 255, 0.75);
   max-width: 46ch;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .col-title {
@@ -624,7 +624,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .list li {
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--line-soft);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -657,7 +657,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
   max-width: 44ch;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.97rem;
 }
 
 .btn-mail { font-size: 0.8rem; padding: 1.05rem 1.9rem; text-transform: none; letter-spacing: 0.02em; }
@@ -691,7 +691,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .footer-note {
   margin: 0.9rem 0 0;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -710,7 +710,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .footer-col a,
 .footer-col p {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: rgba(255, 255, 255, 0.72);
 }
 
@@ -995,7 +995,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .event-empty {
   color: var(--dim);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin: 0;
   padding: 1rem 0;
 }
@@ -1034,7 +1034,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0;
   max-width: 58ch;
   color: rgba(255, 255, 255, 0.78);
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -1114,7 +1114,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .work-item figcaption p {
   margin: 0;
   text-align: right;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   color: var(--muted);
   max-width: 30ch;
 }
@@ -1198,7 +1198,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding-top: 1.5rem;
   margin-top: 2rem;
   border-top: 1px solid var(--line-soft);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   color: var(--muted);
 }
 
@@ -1525,7 +1525,7 @@ body.is-leaving {
   margin: 1.1rem 0 0;
   max-width: 42ch;
   color: var(--muted);
-  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
   line-height: 1.65;
   text-wrap: pretty;
 }
@@ -1640,7 +1640,7 @@ body.is-leaving {
 .snake-label p {
   margin: 0;
   color: var(--muted);
-  font-size: clamp(0.82rem, 0.98vw, 0.9rem);
+  font-size: clamp(0.87rem, 1.03vw, 0.95rem);
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -1738,7 +1738,7 @@ body.is-leaving {
 
   .snake-num { margin-bottom: 0.2rem; }
   .snake-label h3 { font-size: 1.12rem; }
-  .snake-label p { font-size: 0.9rem; }
+  .snake-label p { font-size: 0.95rem; }
 
   /* undo the desktop point-anchoring transforms inside the stacked list */
   .process-snake.is-in .snake-ico { transform: none; }
@@ -1780,7 +1780,7 @@ body.is-leaving {
   margin: 0;
   max-width: 36ch;
   color: var(--muted);
-  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -1829,6 +1829,7 @@ body.is-leaving {
   font-weight: 800;
   line-height: 0.76;
   letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
   color: #ffffff;
 }
 
@@ -1845,7 +1846,7 @@ body.is-leaving {
   margin: 0;
   max-width: 34ch;
   color: var(--muted);
-  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -1884,7 +1885,7 @@ body.is-leaving {
 
 .num-row-note {
   color: var(--muted);
-  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -2050,12 +2051,12 @@ body.is-leaving {
   .about-body p {
     max-width: none;
     margin-bottom: 0.55rem;
-    font-size: clamp(0.68rem, 1.9vw, 0.76rem);
+    font-size: clamp(0.72rem, 1.95vw, 0.8rem);
     line-height: 1.45;
     letter-spacing: 0.002em;
   }
   .about-body .col-title { margin-bottom: 0.55rem; font-size: 0.58rem; }
-  .about-body .list li { font-size: 0.72rem; }
+  .about-body .list li { font-size: 0.76rem; }
 }
 
 @media (max-width: 480px) {
