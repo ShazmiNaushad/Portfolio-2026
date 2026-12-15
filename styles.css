@@ -11,7 +11,7 @@
   --line: rgba(196, 156, 255, 0.22);
   --line-soft: rgba(196, 156, 255, 0.12);
   --font: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --pad: clamp(1.25rem, 5vw, 4rem);
 }
 
@@ -42,7 +42,7 @@ body {
   background-position: top, top, center, bottom, center;
 }
 
-/* Small body text (notes, paragraphs, footer) uses Inter so it is easy to read.
+/* Small body text (notes, paragraphs, footer) uses Arimo so it is easy to read.
    Headings, numbers, labels and buttons stay in Montserrat. */
 .hero-copy,
 .sec-sub,
@@ -550,7 +550,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: grid;
   grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 1rem clamp(1rem, 3vw, 3rem);
-  align-items: baseline;
+  align-items: start;
   padding: clamp(1.25rem, 2.5vw, 1.9rem) 0;
   border-bottom: 1px solid var(--line);
   transition: border-color 0.3s ease;
@@ -561,6 +561,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .num {
   font-size: 0.68rem;
   font-weight: 600;
+  line-height: 1.15;
   letter-spacing: 0.1em;
   color: var(--violet);
 }
@@ -569,6 +570,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0;
   font-size: clamp(1.05rem, 1.9vw, 1.5rem);
   font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
@@ -577,6 +579,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0;
   color: var(--muted);
   font-size: 0.95rem;
+  line-height: 1.55;
   max-width: 46ch;
 }
 
